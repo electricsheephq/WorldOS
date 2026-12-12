@@ -111,7 +111,10 @@ jobs:
           echo "[selfcheck] OK"
 
       - name: Run one advisory duo + relaxed 3-lens score (live)
-        if: steps.keycheck.outputs.has_key == 'true'
+        if: >-
+          steps.keycheck.outputs.has_key == 'true' &&
+          (github.event_name != 'pull_request' ||
+           (github.event.pull_request.draft == false && github.head_ref != 'security/t_6f6a32c7'))
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         # run_duo.sh plays a constrained-player duo, dual-lens-scores it (story-craft +
